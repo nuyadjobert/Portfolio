@@ -1,0 +1,149 @@
+<section class="relative bg-[#0A0A0A] py-28 px-6 overflow-hidden">
+
+    <div
+        class="absolute top-0 left-0 w-[500px] h-[500px] bg-[#6C63FF]/5 rounded-full blur-[120px] pointer-events-none opacity-60">
+    </div>
+    <div
+        class="absolute bottom-0 right-0 w-[350px] h-[350px] bg-[#6C63FF]/3 rounded-full blur-[100px] pointer-events-none opacity-40">
+    </div>
+
+    <div class="max-w-7xl mx-auto relative z-10">
+
+        <div class="flex flex-col items-center text-center mb-20">
+            <p class="text-[#6C63FF] text-xs font-semibold tracking-[0.2em] uppercase mb-3">
+                A Selection of
+            </p>
+            <h2 class="text-4xl sm:text-5xl font-extrabold text-white tracking-tight">
+                Featured Projects
+            </h2>
+            <div class="mt-5 w-16 h-1 rounded-full bg-[#6C63FF]"></div>
+        </div>
+
+        @if (isLoading()) {
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-10">
+            @for (item of [1,2]; track item) {
+            <div class="animate-pulse bg-white/3 rounded-3xl overflow-hidden border border-white/5">
+                <div class="h-60 bg-white/5"></div>
+                <div class="p-8 flex flex-col gap-4">
+                    <div class="h-6 w-48 bg-white/10 rounded-md"></div>
+                    <div class="h-4 w-full bg-white/5 rounded-md"></div>
+                    <div class="h-4 w-3/4 bg-white/5 rounded-md"></div>
+                    <div class="flex gap-2.5 mt-4">
+                        @for (t of [1,2,3]; track t) {
+                        <div class="h-8 w-16 bg-white/10 rounded-full"></div>
+                        }
+                    </div>
+                </div>
+            </div>
+            }
+        </div>
+        }
+
+        @if (!isLoading() && projects().length) {
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+
+            @for (project of projects(); track project.id; let i = $index) {
+
+            <div class="group relative bg-[#121212] backdrop-blur-[10px] border border-white/5 rounded-3xl overflow-hidden
+                       hover:border-[#6C63FF]/30 hover:shadow-2xl hover:shadow-[#6C63FF]/15
+                       hover:-translate-y-1.5 transition-all duration-500 ease-out flex flex-col">
+
+                <div class="absolute inset-0 rounded-3xl opacity-0 group-hover:opacity-100
+                            transition duration-700 blur-2xl bg-[#6C63FF]/8 pointer-events-none"></div>
+
+                <div class="relative h-60 overflow-hidden bg-[#1A1A1A]">
+
+                    <img [src]="getProjectImage(project, i)" [alt]="project.title"
+                        class="w-full h-full object-contain p-6 group-hover:scale-105 transition-all duration-700"
+                        (error)="handleImageError($event)" />
+
+                    <div class="absolute inset-0 bg-gradient-to-t
+                                  from-black/70 via-black/20 to-transparent
+                                  opacity-90 group-hover:opacity-100 transition duration-500">
+                    </div>
+
+                    @if (project.featured) {
+                    <span class="absolute top-4 left-4 px-3.5 py-1.5 rounded-full text-xs font-semibold
+                                   bg-[#6C63FF] text-white shadow-lg backdrop-blur-sm tracking-wider">
+                        ⭐ FEATURED
+                    </span>
+                    }
+                </div>
+
+                <div class="flex flex-col flex-1 p-8 gap-5 relative z-10">
+
+                    <h3
+                        class="text-white font-bold text-2xl tracking-tight group-hover:text-[#6C63FF]/90 transition-colors duration-300">
+                        {{ project.title }}
+                    </h3>
+
+                    <p class="text-[#8892B0] text-base leading-[1.8] flex-1 font-normal">
+                        {{ project.description }}
+                    </p>
+
+                    <div class="flex flex-wrap gap-2.5 mt-2">
+                        @for (tag of project.tags; track tag) {
+                        <div class="flex items-center gap-2 px-3.5 py-1.5 rounded-full 
+                bg-[#0A0A0A] border border-white/5 text-[13px] font-medium text-[#A0AEC0]
+                hover:border-[#6C63FF]/40 hover:text-white transition-all duration-300">
+
+                            <i [class]="getTechIcon(tag) + ' text-base'"></i>
+
+                            <span>{{ tag }}</span>
+                        </div>
+                        }
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-4 pt-5 border-t border-white/5 mt-3">
+
+                        @if (project.demo_url) {
+                        <a [href]="project.demo_url" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 px-5 py-2.5 rounded-xl
+                                  bg-[#6C63FF] text-white text-[13px] font-semibold
+                                  hover:scale-[1.03] hover:shadow-lg hover:shadow-[#6C63FF]/30
+                                  active:scale-[0.97] transition-all duration-300">
+
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
+                                    d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                            </svg>
+                            View Application
+                        </a>
+                        }
+
+                        @for (repo of project.repos; track repo.label) {
+                        <a [href]="repo.url" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 px-5 py-2.5 rounded-xl
+                                  border border-white/10 bg-white/2 text-[#A0AEC0] text-[13px] font-medium
+                                  hover:text-white hover:border-[#6C63FF]/60
+                                  hover:bg-[#6C63FF]/10 transition-all duration-300">
+
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="currentColor"
+                                viewBox="0 0 24 24">
+                                <path
+                                    d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23 1.008.322 3.301 1.23 A11.509 11.509 0 0112 5.803 c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23 .653 1.653.242 2.874.118 3.176 .77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921 .43.372.823 1.102.823 2.222 0 1.606-.015 2.898-.015 3.293 0 .322.216.694.825.576 C20.565 21.796 24 17.298 24 12 c0-6.63-5.37-12-12-12z" />
+                            </svg>
+
+                            {{ repo.label }} Source
+                        </a>
+                        }
+
+                    </div>
+                </div>
+            </div>
+            }
+        </div>
+        }
+
+        @if (!isLoading() && projects().length === 0) {
+        <div class="text-center py-20 bg-white/3 rounded-3xl border border-white/5">
+            <svg class="mx-auto w-16 h-16 text-[#A0AEC0]/30" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                    d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10">
+                </path>
+            </svg>
+            <p class="mt-6 text-[#A0AEC0] text-lg">No projects to display at this moment.</p>
+        </div>
+        }
+
+    </div>
+</section>

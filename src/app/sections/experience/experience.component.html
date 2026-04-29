@@ -1,0 +1,60 @@
+<section class="relative bg-[#0A0A0A] py-28 px-6 overflow-hidden">
+  <div class="absolute top-1/4 -right-20 w-[500px] h-[500px] bg-[#6C63FF]/5 rounded-full blur-[120px] pointer-events-none"></div>
+
+  <div class="max-w-6xl mx-auto relative z-10">
+
+    <div class="flex flex-col items-center text-center mb-20">
+      <p class="text-[#6C63FF] text-xs font-semibold tracking-[0.3em] uppercase mb-3">
+        Academic & Technical Journey
+      </p>
+      <h2 class="text-4xl sm:text-5xl font-extrabold text-white tracking-tight">
+        Experience
+      </h2>
+      <div class="mt-5 w-16 h-1 rounded-full bg-gradient-to-r from-[#6C63FF] to-transparent"></div>
+    </div>
+
+    @if (!isLoading() && experiences().length) {
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
+      @for (exp of experiences(); track $index) {
+      <div class="group relative">
+        <div class="relative h-full bg-white/3 backdrop-blur-xl border border-white/5 rounded-[2rem] p-8 
+                    hover:bg-white/5 hover:border-[#6C63FF]/30 hover:-translate-y-2 transition-all duration-500 ease-out">
+          
+          <div class="flex items-center justify-between mb-6">
+            <span class="px-3 py-1 rounded-lg text-[10px] font-bold uppercase tracking-widest bg-[#6C63FF]/10 text-[#6C63FF] border border-[#6C63FF]/20">
+              {{ exp.type || 'Project' }}
+            </span>
+            <div class="text-[#64748B] text-xs font-mono">
+              {{ exp.start }} — {{ exp.end }}
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <h3 class="text-white font-bold text-2xl tracking-tight leading-tight group-hover:text-[#6C63FF] transition-colors">
+              {{ exp.role }}
+            </h3>
+            
+            <p class="text-[#A0AEC0] text-sm font-medium mt-1">
+              <span class="text-[#6C63FF]">#</span> {{ exp.company || 'Major Project' }}
+            </p>
+          </div>
+
+          <p class="text-[#8892B0] text-sm leading-relaxed mb-6">
+            {{ exp.description }}
+          </p>
+
+          <div class="flex flex-wrap gap-2 mt-auto">
+            @for (tag of exp.tags; track tag) {
+            <span class="px-3 py-1 rounded-md text-[11px] font-medium bg-[#0F0F0F] border border-white/5 text-[#A0AEC0]">
+              {{ tag }}
+            </span>
+            }
+          </div>
+        </div>
+      </div>
+      }
+    </div>
+    }
+
+  </div>
+</section>

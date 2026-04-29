@@ -1,0 +1,84 @@
+<nav
+  class="fixed top-0 left-0 w-full z-50 transition-all duration-300"
+  [ngClass]="isScrolled() ? 'bg-[#0F0F0F] shadow-lg border-b border-white/10' : 'bg-transparent'"
+>
+  <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+
+    <!-- Logo -->
+    <button
+      (click)="scrollTo('#hero')"
+      class="text-xl font-bold text-white cursor-pointer tracking-tight"
+    >
+      Jobert<span class="text-[#6C63FF]">.</span>
+    </button>
+
+    <!-- Desktop Nav Links -->
+    <ul class="hidden md:flex items-center gap-8">
+      @for (link of navLinks; track link.label) {
+        <li>
+          <button
+            (click)="scrollTo(link.href)"
+            class="text-sm text-[#A0AEC0] hover:text-white transition-colors duration-200 cursor-pointer"
+          >
+            {{ link.label }}
+          </button>
+        </li>
+      }
+    </ul>
+
+    <!-- Hire Me Button Desktop -->
+    <button
+      (click)="scrollTo('#contact')"
+      class="hidden md:inline-flex items-center px-5 py-2 rounded-full bg-[#6C63FF] text-white text-sm font-medium hover:opacity-90 transition cursor-pointer"
+    >
+      Hire Me
+    </button>
+
+    <!-- Mobile Hamburger -->
+    <button
+      (click)="toggleMenu()"
+      class="md:hidden flex flex-col gap-1.5 cursor-pointer p-1"
+    >
+      <span
+        class="block w-6 h-0.5 bg-white transition-all duration-300"
+        [class.rotate-45]="isMenuOpen()"
+        [class.translate-y-2]="isMenuOpen()"
+      ></span>
+      <span
+        class="block w-6 h-0.5 bg-white transition-all duration-300"
+        [class.opacity-0]="isMenuOpen()"
+      ></span>
+      <span
+        class="block w-6 h-0.5 bg-white transition-all duration-300"
+        [class.-rotate-45]="isMenuOpen()"
+        [class.-translate-y-2]="isMenuOpen()"
+      ></span>
+    </button>
+
+  </div>
+
+  <!-- Mobile Menu -->
+  @if (isMenuOpen()) {
+    <div class="md:hidden bg-[#1A1A2E] border-t border-white/10 px-6 py-6">
+      <ul class="flex flex-col gap-5">
+        @for (link of navLinks; track link.label) {
+          <li>
+            <button
+              (click)="scrollTo(link.href)"
+              class="text-sm text-[#A0AEC0] hover:text-white transition-colors w-full text-left"
+            >
+              {{ link.label }}
+            </button>
+          </li>
+        }
+      </ul>
+      <button
+        (click)="scrollTo('#contact')"
+        class="mt-6 w-full py-2.5 rounded-full bg-[#6C63FF] text-white text-sm font-medium hover:opacity-90 transition"
+      >
+        Hire Me
+      </button>
+    </div>
+  }
+
+</nav>

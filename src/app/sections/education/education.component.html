@@ -1,0 +1,99 @@
+<section class="relative bg-[#050505] py-32 px-6 overflow-hidden">
+  
+  <div class="absolute top-0 left-1/4 w-[500px] h-[500px] bg-[#6C63FF]/10 rounded-full blur-[120px] animate-pulse pointer-events-none"></div>
+  <div class="absolute bottom-0 right-1/4 w-[400px] h-[400px] bg-[#3B82F6]/5 rounded-full blur-[100px] pointer-events-none"></div>
+
+  <div class="max-w-6xl mx-auto relative z-10">
+
+    <div class="flex flex-col items-center text-center mb-24">
+      <span class="text-[#6C63FF] text-xs font-bold tracking-[0.5em] uppercase mb-4 opacity-80">
+        Timeline
+      </span>
+      <h2 class="text-5xl md:text-6xl font-black text-white tracking-tighter">
+        Education<span class="text-[#6C63FF]">.</span>
+      </h2>
+    </div>
+
+    @if (!isLoading() && education().length) {
+      <div class="relative max-w-5xl mx-auto">
+        
+        <div class="absolute left-4 md:left-1/2 top-0 bottom-0 w-[2px] bg-gradient-to-b from-[#6C63FF]/0 via-[#6C63FF]/40 to-[#6C63FF]/0 -translate-x-1/2"></div>
+
+        <div class="flex flex-col gap-20">
+          @for (edu of education(); track edu.level; let i = $index) {
+            <div class="relative flex flex-col md:flex-row gap-12" [class.md:flex-row-reverse]="i % 2 !== 0">
+              
+              <div class="absolute left-4 md:left-1/2 -translate-x-1/2 w-6 h-6 z-10 mt-10">
+                <div class="absolute inset-0 bg-[#6C63FF] rounded-full animate-ping opacity-20"></div>
+                <div class="relative w-full h-full rounded-full bg-[#050505] border-2 border-[#6C63FF] shadow-[0_0_15px_rgba(108,99,255,0.5)]"></div>
+              </div>
+
+              <div class="hidden md:block md:w-1/2"></div>
+
+              <div class="ml-12 md:ml-0 md:w-1/2 group">
+                <div class="relative bg-white/[0.03] backdrop-blur-2xl border border-white/10 rounded-[2.5rem] p-10 
+                            hover:bg-white/[0.06] hover:border-[#6C63FF]/50 transition-all duration-700 ease-[cubic-bezier(0.23,1,0.32,1)] 
+                            hover:shadow-[0_20px_80px_-20px_rgba(108,99,255,0.15)] overflow-hidden">
+                  
+                  <div class="absolute -top-full -left-full w-full h-full bg-gradient-to-br from-white/10 to-transparent group-hover:top-0 group-hover:left-0 transition-all duration-1000 opacity-20 pointer-events-none"></div>
+
+                  <div class="flex flex-col gap-6 relative z-10">
+                    
+                    <div class="flex justify-between items-center">
+                      <div class="px-4 py-1 rounded-full text-[10px] font-black uppercase tracking-tighter bg-white text-black">
+                        {{ edu.level }}
+                      </div>
+                      <span class="text-[#64748B] text-xs font-mono tracking-widest">{{ edu.start }} — {{ edu.end }}</span>
+                    </div>
+
+                    <div>
+                      <h3 class="text-white font-bold text-3xl tracking-tight leading-none group-hover:text-[#6C63FF] transition-colors">
+                        {{ edu.school }}
+                      </h3>
+                      @if (edu.degree) {
+                        <p class="text-[#A0AEC0] text-lg font-medium mt-3 opacity-80">{{ edu.degree }}</p>
+                      }
+                    </div>
+
+                    @if (edu.honors) {
+                      <div class="flex items-center gap-2 px-4 py-2 bg-yellow-400/5 border border-yellow-400/20 rounded-2xl w-fit">
+                        <span class="text-yellow-400 text-xs font-bold uppercase tracking-widest">✨ {{ edu.honors }}</span>
+                      </div>
+                    }
+
+                    @if (edu.certifications?.length) {
+                      <div class="mt-4 space-y-3">
+                        @for (cert of edu.certifications; track cert.title) {
+                          <div (click)="cert.showPreview = !cert.showPreview" 
+                               class="group/item cursor-pointer bg-white/[0.03] border border-white/5 rounded-2xl p-5 hover:border-[#6C63FF]/30 transition-all">
+                            
+                            <div class="flex justify-between items-center">
+                              <span class="text-white/90 text-sm font-semibold">{{ cert.title }}</span>
+                              <div class="flex items-center gap-2">
+                                <span class="text-[10px] text-[#6C63FF] font-bold opacity-0 group-hover/item:opacity-100 transition-opacity">PREVIEW</span>
+                                <svg class="w-4 h-4 text-white/20 group-hover/item:text-[#6C63FF] transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                                </svg>
+                              </div>
+                            </div>
+
+                            @if (cert.showPreview) {
+                              <div class="mt-5 rounded-2xl overflow-hidden border border-white/10 shadow-2xl animate-in zoom-in-95 duration-500">
+                                <img src="assets/images/cert.png" alt="Certificate" class="w-full h-auto grayscale-[50%] hover:grayscale-0 transition-all duration-700">
+                              </div>
+                            }
+                          </div>
+                        }
+                      </div>
+                    }
+                  </div>
+                </div>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    }
+  </div>
+</section>
