@@ -1,4 +1,4 @@
 export const environment = {
   production: false,
-  apiUrl: 'http://127.0.0.1:8000/api/portfolio'
-};
+apiUrl: 'https://portfoliobackend-production-6116.up.railway.app '
+ };
