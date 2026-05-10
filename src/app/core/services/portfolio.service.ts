@@ -6,8 +6,7 @@ import { environment } from '../../../environments/environments';
 @Injectable({ providedIn: 'root' })
 export class PortfolioService {
 
-  private api = environment.apiUrl;
-
+private api = environment.apiUrl + '/api/portfolio';
   constructor(private http: HttpClient) {}
 
   getHero(): Observable<any> {
